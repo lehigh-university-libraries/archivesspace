@@ -25,7 +25,7 @@ services:
       - ./stylesheets:/archivesspace/stylesheets
 
   db:
-    image: mysql:8.4.13@sha256:cd05748e60471137face0ba0a256c9c48669198aee1f12132f413fc91fd8948f
+    image: mysql:8.4.13@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac
     platform: linux/x86_64
     cap_add:
       - SYS_NICE
@@ -40,7 +40,7 @@ services:
 
   db-backup:
     # Pin MYSQL_BACKUP_IMAGE to the published digest after image release.
-    image: ${MYSQL_BACKUP_IMAGE:-ghcr.io/lehigh-university-libraries/mysql-backup:main@sha256:a56fd24b86978b3949d7972f28e5c5902647f04b82a66ff539f05f02a1700ec7}
+    image: ${MYSQL_BACKUP_IMAGE:-ghcr.io/lehigh-university-libraries/mysql-backup:main@sha256:d7c8abf10baf345885af4f86c7cdeeff91f0dd35e11e373dee645912f37de93b}
     restart: unless-stopped
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -71,7 +71,7 @@ services:
       - solr-data:/var/solr
 
   traefik:
-    image: traefik:v3.8.0@sha256:cd3078e07dfe0c551b1df6fca2697c52f35da0a18c7bd81da4d3b1f012405098
+    image: traefik:v3.8.3@sha256:06107e29a84b949f5c194b49407c5d09370ebc7e43d4fb1ae2b4652231cf7fb7
     restart: always
     container_name: traefik
     command: >-
